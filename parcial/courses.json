@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "nombre": "JavaScript Básico",
+    "categoria": "Programación",
+    "nivel": "Básico",
+    "profesor": "Ana Martínez",
+    "duracion": "4 semanas",
+    "precio": 120,
+    "disponible": true,
+    "imagen": "https://picsum.photos/id/0/300/160",
+    "descripcion": "Aprende los fundamentos de JavaScript: variables, funciones, condicionales y eventos. Ideal para empezar en el desarrollo web.",
+    "temario": [
+      "Introducción a JS",
+      "Variables y tipos de datos",
+      "Condicionales y ciclos",
+      "Funciones y eventos básicos"
+    ]
+  },
+  {
+    "id": 2,
+    "nombre": "Diseño UX/UI con Figma",
+    "categoria": "Diseño",
+    "nivel": "Intermedio",
+    "profesor": "Carolina Ríos",
+    "duracion": "6 semanas",
+    "precio": 180,
+    "disponible": true,
+    "imagen": "https://picsum.photos/id/20/300/160",
+    "descripcion": "Domina Figma desde cero, crea prototipos interactivos y aplica principios de experiencia de usuario.",
+    "temario": [
+      "Introducción a UX/UI",
+      "Herramientas de Figma",
+      "Sistema de diseño",
+      "Prototipado y pruebas"
+    ]
+  },
+  {
+    "id": 3,
+    "nombre": "Excel para Análisis de Datos",
+    "categoria": "Ofimática",
+    "nivel": "Básico",
+    "profesor": "Luis Fernández",
+    "duracion": "5 semanas",
+    "precio": 95,
+    "disponible": false,
+    "imagen": "https://picsum.photos/id/24/300/160",
+    "descripcion": "Aprende a usar Excel como herramienta de análisis: tablas dinámicas, gráficos y funciones avanzadas.",
+    "temario": [
+      "Fórmulas esenciales",
+      "Tablas dinámicas",
+      "Visualización de datos",
+      "Power Query básico"
+    ]
+  },
+  {
+    "id": 4,
+    "nombre": "Marketing Digital Fundamentals",
+    "categoria": "Marketing",
+    "nivel": "Básico",
+    "profesor": "Mónica López",
+    "duracion": "4 semanas",
+    "precio": 140,
+    "disponible": true,
+    "imagen": "https://picsum.photos/id/26/300/160",
+    "descripcion": "Introducción al marketing en redes sociales, SEO, email marketing y estrategia de contenidos.",
+    "temario": [
+      "Fundamentos del marketing digital",
+      "SEO y SEM",
+      "Social Media Ads",
+      "Analítica web básica"
+    ]
+  },
+  {
+    "id": 5,
+    "nombre": "Python para Data Science",
+    "categoria": "Data",
+    "nivel": "Intermedio",
+    "profesor": "Julián Castro",
+    "duracion": "8 semanas",
+    "precio": 220,
+    "disponible": true,
+    "imagen": "https://picsum.photos/id/1/300/160",
+    "descripcion": "Aprende Python y sus librerías para ciencia de datos: Pandas, NumPy, Matplotlib.",
+    "temario": [
+      "Introducción a Python",
+      "NumPy y arreglos",
+      "Pandas para manipulación",
+      "Visualización con Matplotlib"
+    ]
+  },
+  {
+    "id": 6,
+    "nombre": "Photoshop para Diseñadores",
+    "categoria": "Diseño",
+    "nivel": "Básico",
+    "profesor": "Gabriela Méndez",
+    "duracion": "5 semanas",
+    "precio": 150,
+    "disponible": false,
+    "imagen": "https://picsum.photos/id/15/300/160",
+    "descripcion": "Edición de imágenes, diseño gráfico y retoque profesional con Adobe Photoshop.",
+    "temario": [
+      "Entorno y herramientas",
+      "Capas y máscaras",
+      "Retoque fotográfico",
+      "Diseño para redes"
+    ]
+  }
+]

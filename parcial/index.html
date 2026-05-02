@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Academia · Catálogo de Cursos</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        background: #f4f7fc;
+        color: #1e2a3e;
+        padding: 2rem 1.5rem;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .hero {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+        background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        letter-spacing: -0.5px;
+      }
+
+      .hero p {
+        color: #2c5a7a;
+        font-weight: 500;
+        margin-top: 0.5rem;
+      }
+
+      .filters-bar {
+        background: white;
+        border-radius: 60px;
+        padding: 0.75rem 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+      }
+
+      .categories {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .cat-btn {
+        background: #eef2f5;
+        border: none;
+        padding: 0.5rem 1.2rem;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: #2c3e50;
+      }
+
+      .cat-btn.active {
+        background: #1f6392;
+        color: white;
+      }
+
+      .cat-btn:hover:not(.active) {
+        background: #dce5ec;
+      }
+
+      .search-wrapper {
+        position: relative;
+        min-width: 240px;
+      }
+
+      .search-wrapper i {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #7f8c8d;
+      }
+
+      #searchInput {
+        padding: 0.6rem 1rem 0.6rem 2.4rem;
+        border-radius: 50px;
+        border: 1px solid #cbd5e1;
+        width: 100%;
+        font-size: 0.9rem;
+      }
+
+      #searchInput:focus {
+        outline: none;
+        border-color: #1f6392;
+      }
+
+      .courses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1.8rem;
+        margin-bottom: 3rem;
+      }
+
+      .course-card {
+        background: white;
+        border-radius: 1.5rem;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .course-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .card-img {
+        height: 160px;
+        background-size: cover;
+        background-position: center;
+        background-color: #b9d8f0;
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-start;
+        padding: 0.75rem;
+      }
+
+      .badge-status {
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(4px);
+        padding: 0.2rem 0.7rem;
+        border-radius: 30px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: white;
+      }
+
+      .badge-status.disponible {
+        background: #2b7a3e;
+      }
+
+      .badge-status.no-disponible {
+        background: #a13e3e;
+      }
+
+      .card-content {
+        padding: 1.2rem 1.2rem 1rem;
+        flex: 1;
+      }
+
+      .course-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 0.3rem;
+      }
+
+      .course-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        font-size: 0.75rem;
+        color: #4a627a;
+        margin: 0.5rem 0;
+      }
+
+      .course-meta span i {
+        margin-right: 4px;
+      }
+
+      .category-level {
+        display: flex;
+        justify-content: space-between;
+        margin: 0.6rem 0;
+        font-size: 0.75rem;
+        background: #eef2fa;
+        padding: 0.35rem 0.8rem;
+        border-radius: 20px;
+      }
+
+      .price {
+        font-weight: 800;
+        font-size: 1.2rem;
+        color: #1f6392;
+        margin: 0.5rem 0;
+      }
+
+      .btn-more {
+        background: transparent;
+        border: 1.5px solid #1f6392;
+        color: #1f6392;
+        padding: 0.5rem 0;
+        width: 100%;
+        border-radius: 40px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+        margin-top: 0.5rem;
+      }
+
+      .btn-more:hover {
+        background: #1f6392;
+        color: white;
+      }
+
+      .detail-panel {
+        background: white;
+        border-radius: 1.8rem;
+        margin: 1rem 0 2rem;
+        padding: 1.8rem;
+        box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+        border-left: 8px solid #1f6392;
+        display: none;
+      }
+
+      .detail-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 1.2rem;
+      }
+
+      .detail-header h2 {
+        font-size: 1.6rem;
+        font-weight: 700;
+      }
+
+      .close-detail {
+        background: #eef2f5;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 40px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .close-detail:hover {
+        background: #dce5ec;
+      }
+
+      .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .detail-item {
+        background: #f8fafc;
+        padding: 0.8rem;
+        border-radius: 1rem;
+      }
+
+      .detail-item strong {
+        color: #1f6392;
+        display: block;
+        margin-bottom: 0.3rem;
+      }
+
+      .temario-list {
+        margin-top: 0.5rem;
+        padding-left: 1.2rem;
+        color: #2c3e50;
+      }
+
+      .form-section {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 1.8rem;
+        margin-top: 1rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .form-section h3 {
+        margin-bottom: 1.2rem;
+        color: #1e3c72;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .form-group label {
+        font-weight: 600;
+        font-size: 0.85rem;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        padding: 0.7rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        font-size: 0.9rem;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #1f6392;
+      }
+
+      .btn-submit {
+        background: #1f6392;
+        color: white;
+        border: none;
+        padding: 0.8rem 1.5rem;
+        border-radius: 40px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+        margin-top: 0.5rem;
+      }
+
+      .btn-submit:hover {
+        background: #0f4b6e;
+      }
+
+      .form-message {
+        margin-top: 1rem;
+        padding: 0.8rem;
+        border-radius: 12px;
+        font-weight: 500;
+        display: none;
+      }
+
+      .form-message.success {
+        display: block;
+        background: #dff0e5;
+        color: #1f6e43;
+        border-left: 4px solid #2b7a3e;
+      }
+
+      @media (max-width: 680px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .filters-bar {
+          border-radius: 1.5rem;
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="hero">
+        <h1>
+          <i class="fas fa-graduation-cap"></i> Academia · Catálogo de Cursos
+        </h1>
+        <p>Encuentra el curso ideal para ti</p>
+      </div>
+
+      <div class="filters-bar">
+        <div class="categories" id="categoriesContainer"></div>
+        <div class="search-wrapper">
+          <i class="fas fa-search"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar curso por nombre..."
+          />
+        </div>
+      </div>
+
+      <div id="detailPanel" class="detail-panel">
+        <div class="detail-header">
+          <h2 id="detailTitle">Nombre del curso</h2>
+          <button id="closeDetailBtn" class="close-detail">
+            <i class="fas fa-times"></i> Cerrar
+          </button>
+        </div>
+        <div id="detailContent"></div>
+      </div>
+
+      <div id="coursesGrid" class="courses-grid"></div>
+
+      <div class="form-section">
+        <h3><i class="fas fa-envelope"></i> Consulta por un curso</h3>
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre completo *</label>
+              <input type="text" id="nombre" placeholder="Tu nombre" required />
+            </div>
+            <div class="form-group">
+              <label>Correo electrónico *</label>
+              <input
+                type="email"
+                id="correo"
+                placeholder="tucorreo@ejemplo.com"
+                required
+              />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Curso de interés *</label>
+              <input
+                type="text"
+                id="cursoInteres"
+                placeholder="Ej: JavaScript Básico"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Mensaje *</label>
+              <textarea
+                id="mensaje"
+                rows="3"
+                placeholder="Escribe tu consulta..."
+                required
+              ></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-paper-plane"></i> Enviar consulta
+          </button>
+          <div id="formMessage" class="form-message"></div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // DATOS DE CURSOS EMBEBIDOS (no necesita fetch)
+      const allCourses = [
+        {
+          id: 1,
+          nombre: "JavaScript Básico",
+          categoria: "Programación",
+          nivel: "Básico",
+          profesor: "Ana Martínez",
+          duracion: "4 semanas",
+          precio: 120,
+          disponible: true,
+          imagen: "https://picsum.photos/id/0/300/160",
+          descripcion:
+            "Aprende los fundamentos de JavaScript: variables, funciones, condicionales y eventos. Ideal para empezar en el desarrollo web.",
+          temario: [
+            "Introducción a JS",
+            "Variables y tipos de datos",
+            "Condicionales y ciclos",
+            "Funciones y eventos básicos",
+          ],
+        },
+        {
+          id: 2,
+          nombre: "Diseño UX/UI con Figma",
+          categoria: "Diseño",
+          nivel: "Intermedio",
+          profesor: "Carolina Ríos",
+          duracion: "6 semanas",
+          precio: 180,
+          disponible: true,
+          imagen: "https://picsum.photos/id/20/300/160",
+          descripcion:
+            "Domina Figma desde cero, crea prototipos interactivos y aplica principios de experiencia de usuario.",
+          temario: [
+            "Introducción a UX/UI",
+            "Herramientas de Figma",
+            "Sistema de diseño",
+            "Prototipado y pruebas",
+          ],
+        },
+        {
+          id: 3,
+          nombre: "Excel para Análisis de Datos",
+          categoria: "Ofimática",
+          nivel: "Básico",
+          profesor: "Luis Fernández",
+          duracion: "5 semanas",
+          precio: 95,
+          disponible: false,
+          imagen: "https://picsum.photos/id/24/300/160",
+          descripcion:
+            "Aprende a usar Excel como herramienta de análisis: tablas dinámicas, gráficos y funciones avanzadas.",
+          temario: [
+            "Fórmulas esenciales",
+            "Tablas dinámicas",
+            "Visualización de datos",
+            "Power Query básico",
+          ],
+        },
+        {
+          id: 4,
+          nombre: "Marketing Digital Fundamentals",
+          categoria: "Marketing",
+          nivel: "Básico",
+          profesor: "Mónica López",
+          duracion: "4 semanas",
+          precio: 140,
+          disponible: true,
+          imagen: "https://picsum.photos/id/26/300/160",
+          descripcion:
+            "Introducción al marketing en redes sociales, SEO, email marketing y estrategia de contenidos.",
+          temario: [
+            "Fundamentos del marketing digital",
+            "SEO y SEM",
+            "Social Media Ads",
+            "Analítica web básica",
+          ],
+        },
+        {
+          id: 5,
+          nombre: "Python para Data Science",
+          categoria: "Data",
+          nivel: "Intermedio",
+          profesor: "Julián Castro",
+          duracion: "8 semanas",
+          precio: 220,
+          disponible: true,
+          imagen: "https://picsum.photos/id/1/300/160",
+          descripcion:
+            "Aprende Python y sus librerías para ciencia de datos: Pandas, NumPy, Matplotlib.",
+          temario: [
+            "Introducción a Python",
+            "NumPy y arreglos",
+            "Pandas para manipulación",
+            "Visualización con Matplotlib",
+          ],
+        },
+        {
+          id: 6,
+          nombre: "Photoshop para Diseñadores",
+          categoria: "Diseño",
+          nivel: "Básico",
+          profesor: "Gabriela Méndez",
+          duracion: "5 semanas",
+          precio: 150,
+          disponible: false,
+          imagen: "https://picsum.photos/id/15/300/160",
+          descripcion:
+            "Edición de imágenes, diseño gráfico y retoque profesional con Adobe Photoshop.",
+          temario: [
+            "Entorno y herramientas",
+            "Capas y máscaras",
+            "Retoque fotográfico",
+            "Diseño para redes",
+          ],
+        },
+      ];
+
+      let currentCategory = "Todos";
+      let currentSearch = "";
+
+      const categories = [
+        "Todos",
+        "Programación",
+        "Diseño",
+        "Data",
+        "Ofimática",
+        "Marketing",
+      ];
+      const coursesGrid = document.getElementById("coursesGrid");
+      const categoriesContainer = document.getElementById(
+        "categoriesContainer"
+      );
+      const searchInput = document.getElementById("searchInput");
+      const detailPanel = document.getElementById("detailPanel");
+      const closeDetailBtn = document.getElementById("closeDetailBtn");
+      const detailTitle = document.getElementById("detailTitle");
+      const detailContent = document.getElementById("detailContent");
+      const contactForm = document.getElementById("contactForm");
+      const formMessage = document.getElementById("formMessage");
+
+      function renderCategories() {
+        categoriesContainer.innerHTML = categories
+          .map(
+            (cat) =>
+              `<button class="cat-btn ${
+                currentCategory === cat ? "active" : ""
+              }" data-category="${cat}">${cat}</button>`
+          )
+          .join("");
+        document.querySelectorAll(".cat-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentCategory = btn.dataset.category;
+            renderCategories();
+            filterAndRender();
+          });
+        });
+      }
+
+      function filterCourses() {
+        let filtered = [...allCourses];
+        if (currentCategory !== "Todos") {
+          filtered = filtered.filter(
+            (course) => course.categoria === currentCategory
+          );
+        }
+        if (currentSearch.trim() !== "") {
+          const searchLower = currentSearch.toLowerCase();
+          filtered = filtered.filter((course) =>
+            course.nombre.toLowerCase().includes(searchLower)
+          );
+        }
+        return filtered;
+      }
+
+      function filterAndRender() {
+        const filteredCourses = filterCourses();
+        if (filteredCourses.length === 0) {
+          coursesGrid.innerHTML = `<div class="loading" style="text-align:center;padding:3rem;">📚 No se encontraron cursos con esos filtros.</div>`;
+          return;
+        }
+        coursesGrid.innerHTML = filteredCourses
+          .map(
+            (course) => `
+                <div class="course-card">
+                    <div class="card-img" style="background-image: url('${
+                      course.imagen
+                    }'); background-size: cover;">
+                        <span class="badge-status ${
+                          course.disponible ? "disponible" : "no-disponible"
+                        }">
+                            ${
+                              course.disponible ? "Disponible" : "No disponible"
+                            }
+                        </span>
+                    </div>
+                    <div class="card-content">
+                        <div class="course-title">${course.nombre}</div>
+                        <div class="course-meta">
+                            <span><i class="fas fa-chalkboard-user"></i> ${
+                              course.profesor
+                            }</span>
+                            <span><i class="fas fa-clock"></i> ${
+                              course.duracion
+                            }</span>
+                        </div>
+                        <div class="category-level">
+                            <span><i class="fas fa-tag"></i> ${
+                              course.categoria
+                            }</span>
+                            <span><i class="fas fa-signal"></i> ${
+                              course.nivel
+                            }</span>
+                        </div>
+                        <div class="price">$${course.precio}</div>
+                        <button class="btn-more" data-id="${
+                          course.id
+                        }">Ver más</button>
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+        document.querySelectorAll(".btn-more").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const courseId = parseInt(btn.dataset.id);
+            const course = allCourses.find((c) => c.id === courseId);
+            if (course) showCourseDetail(course);
+          });
+        });
+      }
+
+      function showCourseDetail(course) {
+        detailTitle.innerText = course.nombre;
+        const statusText = course.disponible ? "Disponible" : "No disponible";
+        const statusClass = course.disponible ? "disponible" : "no-disponible";
+        const temarioHtml = course.temario
+          .map((item) => `<li>${item}</li>`)
+          .join("");
+        detailContent.innerHTML = `
+                <div class="detail-grid">
+                    <div class="detail-item"><strong>📖 Descripción</strong> ${course.descripcion}</div>
+                    <div class="detail-item"><strong>👨‍🏫 Profesor</strong> ${course.profesor}</div>
+                    <div class="detail-item"><strong>⏱️ Duración</strong> ${course.duracion}</div>
+                    <div class="detail-item"><strong>📊 Nivel</strong> ${course.nivel}</div>
+                    <div class="detail-item"><strong>💰 Precio</strong> $${course.precio}</div>
+                    <div class="detail-item"><strong>✅ Estado</strong> <span class="badge-status ${statusClass}" style="display: inline-block;">${statusText}</span></div>
+                </div>
+                <div class="detail-item"><strong>📚 Temario</strong>
+                    <ul class="temario-list">${temarioHtml}</ul>
+                </div>
+            `;
+        detailPanel.style.display = "block";
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      closeDetailBtn.addEventListener("click", () => {
+        detailPanel.style.display = "none";
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        currentSearch = e.target.value;
+        filterAndRender();
+      });
+
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById("nombre").value.trim();
+        const correo = document.getElementById("correo").value.trim();
+        const cursoInteres = document
+          .getElementById("cursoInteres")
+          .value.trim();
+        const mensaje = document.getElementById("mensaje").value.trim();
+
+        if (!nombre || !correo || !cursoInteres || !mensaje) {
+          formMessage.classList.add("success");
+          formMessage.style.background = "#fee2e2";
+          formMessage.style.color = "#b91c1c";
+          formMessage.innerText =
+            "❌ Por favor, completa todos los campos obligatorios.";
+          setTimeout(() => {
+            formMessage.style.display = "none";
+          }, 3000);
+          return;
+        }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(correo)) {
+          formMessage.classList.add("success");
+          formMessage.style.background = "#fee2e2";
+          formMessage.style.color = "#b91c1c";
+          formMessage.innerText = "📧 Ingresa un correo electrónico válido.";
+          setTimeout(() => {
+            formMessage.style.display = "none";
+          }, 3000);
+          return;
+        }
+        formMessage.classList.add("success");
+        formMessage.style.background = "#dff0e5";
+        formMessage.style.color = "#1f6e43";
+        formMessage.innerText =
+          "✅ ¡Consulta enviada correctamente! En breve nos pondremos en contacto.";
+        contactForm.reset();
+        setTimeout(() => {
+          formMessage.style.display = "none";
+        }, 4000);
+      });
+
+      renderCategories();
+      filterAndRender();
+    </script>
+  </body>
+</html>
